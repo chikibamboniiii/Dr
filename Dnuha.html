@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Приглашение на ДР | 21 год | Lidbeer Bar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Museo+Sans:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0A0A0A;
+            --concrete: #1f1f1f;
+            --steel: #333333;
+            --gold: #FBBF24;
+            --gold-dark: #D97706;
+            --light-gray: #C0C0C0;
+            --white: #F5F5F5;
+            --border: #2a2a2a;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Museo Sans', 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Museo Sans', 'Bebas Neue', 'Impact', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(180deg, rgba(10,10,10,0.95) 0%, rgba(10,10,10,0.8) 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-family: 'Museo Sans', sans-serif;
+        }
+
+        .logo svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .logo:hover {
+            color: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            padding: 0.75rem 1.5rem;
+            display: block;
+            transition: all 0.3s ease;
+            font-family: 'Museo Sans', sans-serif;
+        }
+
+        .nav-links a:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero */
+        .hero-about {
+            padding: 10rem 0 5rem;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 30% 20%, #1a1a0a, #000000);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+            font-family: 'Museo Sans', sans-serif;
+            font-weight: 900;
+        }
+        .hero-text h1 span {
+            color: var(--gold);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--gold);
+        }
+        .hero-stat-number {
+            display: block;
+            font-family: 'Museo Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+        .hero-visual {
+            position: relative;
+            height: 380px;
+        }
+        .hero-code-block {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.6)), url('https://ms1.relax.by/imagesv1/9059e5e621fe542f46fd42765a850970/resize/w=7200/article_text_image/e4/b8/59/e4b859956afef819aeb15758fb1f8980.jpg') center/cover;
+            border: 2px solid var(--gold);
+            padding: 2rem;
+            clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 30px 100%, 0 calc(100% - 30px));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .code-line-big {
+            font-family: 'Museo Sans', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 0px black;
+        }
+        .beer-icon-big {
+            font-size: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Карта */
+        .map-section {
+            padding: 4rem 0;
+            background: var(--concrete);
+            border-top: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold);
+            text-align: center;
+        }
+        .map-container {
+            margin-top: 1.5rem;
+            border-radius: 0px;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 20px rgba(251,191,36,0.3);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            display: block;
+        }
+
+        /* Тест */
+        .test-section {
+            padding: 5rem 0;
+            background: var(--black);
+        }
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .test-card {
+            background: #111;
+            border: 2px solid var(--gold);
+            padding: 2rem;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .test-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            color: var(--gold);
+            text-align: center;
+            font-family: 'Museo Sans', sans-serif;
+            font-weight: 800;
+        }
+        .question-area {
+            text-align: center;
+            min-height: 220px;
+        }
+        .question-area p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--light-gray);
+            font-family: 'Museo Sans', sans-serif;
+            font-weight: 500;
+        }
+        .btn-gold {
+            background: var(--gold);
+            color: black;
+            border: none;
+            padding: 12px 28px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 0 8px;
+            transition: 0.1s linear;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            font-family: 'Museo Sans', sans-serif;
+        }
+        .btn-dark {
+            background: #2c2c2c;
+            color: white;
+            border: 2px solid var(--gold);
+            padding: 12px 28px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            font-family: 'Museo Sans', sans-serif;
+        }
+        .moving-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            min-height: 100px;
+        }
+        .moving-btn {
+            transition: transform 0.08s linear, opacity 0.2s ease;
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+        .blink-effect {
+            animation: blinkAnim 0.3s infinite alternate;
+        }
+        @keyframes blinkAnim {
+            0% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+        .squirrel-box {
+            cursor: pointer;
+            font-size: 5.5rem;
+            display: inline-block;
+            transition: transform 0.03s linear;
+            animation: wideShake 0.25s infinite alternate;
+        }
+        @keyframes wideShake {
+            from { transform: translateX(-80px) rotate(-10deg); }
+            to { transform: translateX(80px) rotate(10deg); }
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 10px;
+            background: #1e1e1e;
+            color: var(--gold);
+            font-weight: 600;
+            font-family: 'Museo Sans', sans-serif;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .final-message {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #2a2410, #0a0a0a);
+            border: 2px solid var(--gold);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        .final-message p {
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-family: 'Museo Sans', sans-serif;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+        .bonus-btn {
+            background: var(--gold);
+            color: black;
+            font-size: 1.3rem;
+            font-weight: 800;
+            padding: 14px 36px;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+            display: inline-block;
+            font-family: 'Museo Sans', sans-serif;
+            transition: all 0.1s linear;
+        }
+        footer {
+            background: var(--black);
+            border-top: 1px solid var(--gold);
+            padding: 2rem;
+            text-align: center;
+            font-family: 'Museo Sans', sans-serif;
+        }
+
+        /* Заставка */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            transition: opacity 0.8s;
+        }
+        .splash-inner {
+            text-align: center;
+            background: #1a1a1a;
+            padding: 2rem 3rem;
+            border: 3px solid var(--gold);
+            animation: pulse 1s infinite;
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(251,191,36,0.4);}
+            100% { box-shadow: 0 0 0 20px rgba(251,191,36,0);}
+        }
+        .splash-gif {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            margin-bottom: 1rem;
+        }
+        .loading-bar-custom {
+            width: 260px;
+            height: 8px;
+            background: #333;
+            margin: 20px auto 0;
+            overflow: hidden;
+        }
+        .loading-fill {
+            width: 0%;
+            height: 100%;
+            background: var(--gold);
+            animation: loadAnim 2s forwards;
+        }
+        @keyframes loadAnim {
+            to { width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle { display: flex; }
+            .nav-links { display: none; position: fixed; top: 70px; left: 0; right: 0; background: black; flex-direction: column; padding: 2rem; z-index: 999; }
+            .nav-links.active { display: flex; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-visual { height: 300px; }
+            .code-line-big { font-size: 1.1rem; }
+            .btn-gold, .btn-dark { padding: 10px 18px; font-size: 0.95rem; }
+            .bonus-btn { font-size: 1rem; padding: 12px 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Заставка с гифкой -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-inner">
+            <!-- <img class="splash-gif" src="https://avatars.mds.yandex.net/i?id=0a671457a45ffedb68059c66624f6a2176c153c0-4793215-images-thumbs&n=13" alt="пивная гифка"> -->
+            <div class="tenor-gif-embed" data-postid="10646964323290635570" data-share-method="host" data-aspect-ratio="1" data-width="100%"><a href="https://tenor.com/view/schwanchi-gif-10646964323290635570">Schwanchi GIF</a>from <a href="https://tenor.com/search/schwanchi-gifs">Schwanchi GIFs</a></div> <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+            <h2 style="color: #FBBF24; font-family: 'Museo Sans', sans-serif;">Загрузка чего-то светлого...</h2>
+            <div class="loading-bar-custom"><div class="loading-fill"></div></div>
+            <p style="margin-top: 1rem; font-family: 'Museo Sans', sans-serif;">НЕФИЛЬТРОФАННОГО!</p>
+        </div>
+    </div>
+
+    <div id="mainContent" style="opacity:0; transition: opacity 0.8s;">
+        <nav>
+            <div class="nav-container">
+                <a href="#" class="logo">
+                    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 5 L25 12 L30 12 L26 18 L28 26 L20 22 L12 26 L14 18 L10 12 L15 12 L20 5Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+                        <rect x="17" y="22" width="6" height="10" fill="#FBBF24" opacity="0.9"/>
+                    </svg>
+                    DNЮHA
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#about">Приглашение</a></li>
+                    <li><a href="#map">Карта</a></li>
+                    <li><a href="#test">Тест</a></li>
+                </ul>
+                <div class="menu-toggle"><span></span><span></span><span></span></div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="hero-about" id="about">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text">
+                        <h1>МНЕ УЖЕ<br><span>21 ГОДИК!</span></h1>
+                        <p style="font-family: 'Museo Sans', sans-serif;"> Приглашаю тебя на легендарную тусу в <strong>Lidbeer Bar Легенда</strong>. Караоке-комната, море закусок и, конечно, ПИВАСИК! </p>
+                        <div class="hero-stats">
+                            <div class="hero-stat"><span class="hero-stat-number">11.06</span><span class="hero-stat-label">Четверг</span></div>
+                            <div class="hero-stat"><span class="hero-stat-number">18:00</span><span class="hero-stat-label">До 22:00</span></div>
+                            <div class="hero-stat"><span class="hero-stat-number">2</span><span class="hero-stat-label"> beer, please</span></div>
+                        </div>
+                        <p style="margin-top: 1rem; font-family: 'Museo Sans', sans-serif;">➤   ул. Интернациональная 33, Минск </p>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="hero-code-block">
+                            <div class="code-line-big">🟨 </div>
+                            <div class="code-line-big">🟨 </div>
+                            <div class="code-line-big">🟨 </div>
+                            <div class="beer-icon-big"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Карта Яндекс с правильными координатами -->
+        <section class="map-section" id="map">
+            <div class="container">
+                <h2 style="color:var(--gold); text-align:center; font-family: 'Museo Sans', sans-serif;">Как не потеряться?</h2>
+                <p style="text-align:center; margin-bottom:1rem; font-size:1.1rem; font-family: 'Museo Sans', sans-serif;">- Lidbeer Bar Легенда, Минск, ул. Интернациональная 33 -</p>
+                <div class="map-container">
+                    <iframe src="https://yandex.by/map-widget/v1/?ll=27.560241%2C53.904698&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgg2NjY2ODE1MRJR0JHQtdC70LDRgNGD0YHRjCwg0JzRltC90YHQuiwg0IbQvdGC0Y3RgNC90LDRhtGL0Y_QvdCw0LvRjNC90LDRjyDQstGD0LvRltGG0LAsIDMzIgoNX3vcQRVpnldC&source=serp_navig&z=16.71" width="100%" height="450" frameborder="0" allowfullscreen="true"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Тест -->
+        <section class="test-section" id="test">
+            <div class="container">
+                <h2 style="text-align:center; color:var(--gold); font-family: 'Museo Sans', sans-serif;"> Мини-тест на пригодность</h2>
+                <p style="text-align:center; margin-bottom:2rem; font-family: 'Museo Sans', sans-serif;">Три серьезных вопроса — проверь себя!</p>
+                <div class="test-grid">
+                    <!-- Вопрос 1 -->
+                    <div class="test-card">
+                        <h3>Вопрос №1</h3>
+                        <div class="question-area">
+                            <p>Ты будешь пить пивасик?</p>
+                            <div><button id="beerYes" class="btn-gold">ДА, КОНЕЧНО!</button><button id="beerNo" class="btn-dark">НЕТ</button></div>
+                            <div id="q1feedback" class="feedback"></div>
+                        </div>
+                    </div>
+                    <!-- Вопрос 2 -->
+                    <div class="test-card">
+                        <h3>Вопрос №2</h3>
+                        <div class="question-area">
+                            <p>Сколько кнопок ты видишь?</p>
+                            <div class="moving-buttons" id="movingContainer">
+                                <button id="btnOne" class="btn-gold moving-btn">ОДНУ</button>
+                                <button id="btnTwo" class="btn-gold moving-btn">ДВЕ</button>
+                            </div>
+                            <div id="q2feedback" class="feedback"></div>
+                        </div>
+                    </div>
+                    <!-- Вопрос 3 -->
+                    <div class="test-card">
+                        <h3>Вопрос №3</h3>
+                        <div class="question-area">
+                            <p>Слови белочку! (жамкай на неё)</p>
+                            <div id="squirrelArea" style="cursor:pointer; margin:1rem 0; min-height: 150px;">
+                                <span id="squirrelEmoji" class="squirrel-box">🐿️</span>
+                            </div>
+                            <div id="q3feedback" class="feedback"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="finalMessageBlock" class="final-message" style="display: none;">
+                    <p>Молодец, теперь ты готов! Не знаю к чему.. Но ты готов! </p>
+                    <button id="bonusButton" class="bonus-btn">ПОЛУЧИТЬ БОНУС</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Lidbeer Bar Легенда | ул. Интернациональная 33, Минск | 11 июня (чт) 18:00-22:00</p>
+            <p>Приходи с хорошим настроением — караоке, закуски и пивасик обеспечены!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Скрыть сплеш
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splashScreen');
+                splash.style.opacity = '0';
+                setTimeout(() => {
+                    splash.style.display = 'none';
+                    document.getElementById('mainContent').style.opacity = '1';
+                }, 500);
+            }, 2000);
+        });
+
+        // ---- Вопрос 1 ----
+        const yesBtn = document.getElementById('beerYes');
+        const noBtn = document.getElementById('beerNo');
+        const q1feed = document.getElementById('q1feedback');
+        let noVanished = false;
+        let escapeInterval;
+        function escapeNo() {
+            if (noVanished) return;
+            let moves = 0;
+            if (escapeInterval) clearInterval(escapeInterval);
+            escapeInterval = setInterval(() => {
+                if (noVanished || noBtn.style.display === 'none') { clearInterval(escapeInterval); return; }
+                const randX = (Math.random() - 0.5) * 50;
+                const randY = (Math.random() - 0.5) * 40;
+                noBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+                moves++;
+                if (moves >= 5) {
+                    clearInterval(escapeInterval);
+                    if (!noVanished) {
+                        noBtn.style.display = 'none';
+                        noVanished = true;
+                        q1feed.innerHTML = '<img src="https://i.pinimg.com/736x/a0/ad/ce/a0adce742f22dac1fed0669c6ded80ff.jpg" style="border-radius:0px;    width: 200px; height: 200px; overflow: hidden;  object-position: center;   border: 1px solid var(--gold);; "><br><strong>Жамкай ДА!</strong>';
+                    }
+                }
+            }, 110);
+        }
+        noBtn.addEventListener('mouseenter', () => { if (!noVanished && noBtn.style.display !== 'none') escapeNo(); });
+        noBtn.addEventListener('click', (e) => { e.preventDefault(); if(!noVanished) escapeNo(); });
+        yesBtn.addEventListener('click', () => {
+            q1feed.innerHTML = '<strong>Молодец, так держать!</strong>';
+            noBtn.style.display = 'none';
+            noVanished = true;
+            yesBtn.disabled = true;
+            checkAllComplete();
+        });
+
+        // ---- Вопрос 2: наложение + мигание ----
+        const btnOne = document.getElementById('btnOne');
+        const btnTwo = document.getElementById('btnTwo');
+        const q2feed = document.getElementById('q2feedback');
+        let moveInterval;
+        let posX1 = 0, posX2 = 0, dir1 = 5, dir2 = -5;
+        const containerMove = document.getElementById('movingContainer');
+        function startMovingWithOverlap() {
+            if (moveInterval) clearInterval(moveInterval);
+            moveInterval = setInterval(() => {
+                if (!containerMove) return;
+                const maxMove = containerMove.clientWidth - 110;
+                if (maxMove < 60) return;
+                posX1 += dir1;
+                posX2 += dir2;
+                if (posX1 > maxMove) { posX1 = maxMove; dir1 *= -1; }
+                if (posX1 < -maxMove/2) { posX1 = -maxMove/2; dir1 *= -1; }
+                if (posX2 > maxMove) { posX2 = maxMove; dir2 *= -1; }
+                if (posX2 < -maxMove/2) { posX2 = -maxMove/2; dir2 *= -1; }
+                btnOne.style.transform = `translateX(${posX1}px)`;
+                btnTwo.style.transform = `translateX(${posX2}px)`;
+                if (Math.abs(posX1 - posX2) < 30) {
+                    btnOne.classList.add('blink-effect');
+                    btnTwo.classList.add('blink-effect');
+                } else {
+                    btnOne.classList.remove('blink-effect');
+                    btnTwo.classList.remove('blink-effect');
+                }
+            }, 60);
+        }
+        startMovingWithOverlap();
+        let q2answered = false;
+        function answerQ2(ans) {
+            if (q2answered) return;
+            q2answered = true;
+            if (moveInterval) clearInterval(moveInterval);
+            if (ans === 'две') q2feed.innerHTML = '✅ <strong>Верно! А ты подозрительно в этом хорош..</strong>';
+            else q2feed.innerHTML = '❌ <strong>Их две, но ты красавчик!</strong>';
+            btnOne.disabled = true; btnTwo.disabled = true;
+            btnOne.classList.remove('blink-effect');
+            btnTwo.classList.remove('blink-effect');
+            checkAllComplete();
+        }
+        btnOne.addEventListener('click', () => answerQ2('одну'));
+        btnTwo.addEventListener('click', () => answerQ2('две'));
+
+        // ---- Вопрос 3: белка с увеличенным радиусом ----
+        const squirrelSpan = document.getElementById('squirrelEmoji');
+        const q3feed = document.getElementById('q3feedback');
+        let squirrelInterval;
+        let squirrelPos = 0;
+        let sqDir = 12;
+        let q3clicked = false;
+        function startWideSquirrel() {
+            if (squirrelInterval) clearInterval(squirrelInterval);
+            squirrelInterval = setInterval(() => {
+                if (q3clicked) return;
+                const parentRect = document.getElementById('squirrelArea').getBoundingClientRect();
+                const maxMove = parentRect.width - 90;
+                if (maxMove > 30) {
+                    squirrelPos += sqDir;
+                    if (squirrelPos > maxMove) { squirrelPos = maxMove; sqDir = -Math.abs(sqDir); }
+                    if (squirrelPos < 0) { squirrelPos = 0; sqDir = Math.abs(sqDir); }
+                    squirrelSpan.style.transform = `translateX(${squirrelPos}px)`;
+                }
+            }, 40);
+        }
+        startWideSquirrel();
+        squirrelSpan.addEventListener('click', () => {
+            if (q3clicked) return;
+            q3clicked = true;
+            if (squirrelInterval) clearInterval(squirrelInterval);
+            q3feed.innerHTML = '<strong>А ты не промах, идешь всегда до конца!</strong>';
+            squirrelSpan.style.animation = 'none';
+            squirrelSpan.style.transform = 'translateX(0px)';
+            checkAllComplete();
+        });
+
+        // ---- Бонус: крутится как пропеллер и реально улетает вверх ----
+        let bonusTriggered = false;
+        function initBonus() {
+            const bonus = document.getElementById('bonusButton');
+            if (!bonus) return;
+            bonus.addEventListener('click', function(e) {
+                if (bonusTriggered) return;
+                bonusTriggered = true;
+                bonus.style.position = 'relative';
+                bonus.style.display = 'inline-block';
+                bonus.style.transition = 'all 2s ease-out ';
+                bonus.style.animation = 'spinFly 2s forwards';
+                
+                const keyframes = `
+                    @keyframes spinFly {
+                        0% { transform: rotate(0deg) translateY(0) scale(1); opacity: 1; }
+                        100% { transform: rotate(1080deg) translateY(-300px) scale(0.8); opacity: 0; visibility: hidden; }
+                    }
+                `;
+                if (!document.querySelector('#spinFlyKeyframe')) {
+                    const styleSheet = document.createElement('style');
+                    styleSheet.id = 'spinFlyKeyframe';
+                    styleSheet.textContent = keyframes;
+                    document.head.appendChild(styleSheet);
+                }
+                setTimeout(() => {
+                    bonus.style.display = 'none';
+                }, 900);
+            });
+        }
+
+        // ---- Проверка завершения ----
+        let q1Done = false, q2Done = false, q3Done = false;
+        function checkAllComplete() {
+            if (yesBtn.disabled) q1Done = true;
+            if (q2answered) q2Done = true;
+            if (q3clicked) q3Done = true;
+            if (q1Done && q2Done && q3Done) {
+                const finalDiv = document.getElementById('finalMessageBlock');
+                if (finalDiv && finalDiv.style.display !== 'block') {
+                    finalDiv.style.display = 'block';
+                    initBonus();
+                }
+            }
+        }
+
+        // Мобильное меню
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
